@@ -1,0 +1,22 @@
+# Conda environment for split_audiobook.py
+#   conda env create -f environment.yml
+#   conda activate audiobook-split
+#   python split_audiobook.py book.mp3 --dry-run
+#
+# Needs an NVIDIA driver that supports CUDA 12 (driver 525+); no system CUDA
+# toolkit is required. cuBLAS comes from the nvidia-cublas-cu12 wheel and the
+# script loads it itself, so no LD_LIBRARY_PATH changes are needed.
+name: audiobook-split
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - ffmpeg          # provides ffmpeg + ffprobe inside the env
+  - numpy
+  - pip
+  - pip:
+      - faster-whisper==1.2.1
+      - ctranslate2==4.9.4         # CUDA 12 build; pinned so a future
+                                   # CUDA 13 build can't sneak in
+      - nvidia-cublas-cu12==12.*   # cuBLAS for the GPU (Linux + Windows)
